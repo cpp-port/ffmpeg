@@ -1,0 +1,2 @@
+port/multimedia/ffmpeg/avutil
+port/multimedia/ffmpeg/swresample

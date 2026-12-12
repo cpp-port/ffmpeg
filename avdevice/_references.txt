@@ -1,0 +1,4 @@
+port/multimedia/ffmpeg/avfilter
+port/multimedia/ffmpeg/avformat
+port/multimedia/ffmpeg/avcodec
+port/multimedia/ffmpeg/avutil

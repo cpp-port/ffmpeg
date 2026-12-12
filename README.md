@@ -176,7 +176,8 @@ and `application_build_helper --build port/multimedia/ffmpeg` use this layout.
 Consumers declare this package in `_port.txt`:
 
 ```text
-externalize_build multimedia/ffmpeg
+externalize_build multimedia/ffmpeg/avformat
+externalize_build multimedia/ffmpeg/swscale
 ```
 
 Preparation uses `--install port/multimedia/ffmpeg` by default and `--build`
@@ -187,3 +188,11 @@ staging checks passed. OpenSSL and FFmpeg XP/MinGW32 MSVCRT profiles configured;
 CEF's XP skip was exercised. Upstream libraries and the CEF wrapper were not
 rebuilt as part of this repository-layout migration. ARM64 and actual
 ReactOS/Windows XP runtime execution remain unverified.
+
+### Component library references
+
+Choose the component roots actually needed. avformat brings avcodec and its dependencies; swscale is a separate root. swresample is sufficient for audio resampling alone. avfilter and avdevice require FFMPEG_BUILD_PROGRAMS=ON; unavailable imported targets fail rather than selecting the whole group.
+
+Component path declarations and runtime closure were verified with the MSVC x64
+helper and 16 offline regression tests. Existing Release x64 SDK outputs were reused;
+this metadata change did not rebuild upstream libraries.

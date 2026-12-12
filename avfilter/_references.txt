@@ -1,0 +1,5 @@
+port/multimedia/ffmpeg/avformat
+port/multimedia/ffmpeg/avcodec
+port/multimedia/ffmpeg/swscale
+port/multimedia/ffmpeg/swresample
+port/multimedia/ffmpeg/avutil
