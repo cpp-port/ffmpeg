@@ -1,0 +1,116 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		FA8C30DF045AF05B814CE9A9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = ../../base/xcode/ExternalLibrary.xcconfig;
+			sourceTree = "<group>";
+		};
+		E5298A1E1B3567A26A38612F = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.sh;
+			path = ../../base/xcode/provision-dylib.sh;
+			sourceTree = "<group>";
+		};
+		3224F98EAF98134CB952965F = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			baseConfigurationReference = FA8C30DF045AF05B814CE9A9;
+			buildSettings = {
+				PORT_PACKAGE = port/multimedia/ffmpeg;
+			};
+		};
+		2D6E097983D073D93CDD19E1 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			baseConfigurationReference = FA8C30DF045AF05B814CE9A9;
+			buildSettings = {
+				PORT_PACKAGE = port/multimedia/ffmpeg;
+			};
+		};
+		829B1D3330B18A7DEF6D80C0 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3224F98EAF98134CB952965F,
+				2D6E097983D073D93CDD19E1,
+			);
+			defaultConfigurationName = Release;
+		};
+		E8D5397C5F961DB84B156C9D = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		F1559A9C1428E7CFFFE82714 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		FD79FAF7FF171942F45D94BC = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E8D5397C5F961DB84B156C9D,
+				F1559A9C1428E7CFFFE82714,
+			);
+			defaultConfigurationName = Release;
+		};
+		DC407E78AD3CA3B6440EBBD8 = {
+			isa = PBXGroup;
+			children = (
+				FA8C30DF045AF05B814CE9A9,
+				E5298A1E1B3567A26A38612F,
+			);
+			sourceTree = "<group>";
+		};
+		C43B849985EE4D9C320FFF0E = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/../../base/xcode/provision-dylib.sh",
+			);
+			name = "Provision SDK";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\" provision\n";
+		};
+		2A36D24223C8D14FA92F54EF = {
+			isa = PBXAggregateTarget;
+			name = ffmpeg-sdk;
+			productName = ffmpeg-sdk;
+			buildConfigurationList = 829B1D3330B18A7DEF6D80C0;
+			buildPhases = (
+				C43B849985EE4D9C320FFF0E,
+			);
+			dependencies = ();
+		};
+		5851BEEFA48D65AEBE91A95F = {
+			isa = PBXProject;
+			targets = (
+				2A36D24223C8D14FA92F54EF,
+			);
+			buildConfigurationList = FD79FAF7FF171942F45D94BC;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			mainGroup = DC407E78AD3CA3B6440EBBD8;
+			knownRegions = (
+				en,
+				Base,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			projectReferences = ();
+		};
+	};
+	rootObject = 5851BEEFA48D65AEBE91A95F;
+}

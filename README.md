@@ -196,3 +196,24 @@ Choose the component roots actually needed. avformat brings avcodec and its depe
 Component path declarations and runtime closure were verified with the MSVC x64
 helper and 16 offline regression tests. Existing Release x64 SDK outputs were reused;
 this metadata change did not rebuild upstream libraries.
+
+## macOS Xcode and CMake
+
+The macOS formula uses the same pinned source archive as modern Windows and
+builds each requested architecture out of tree. The default SDK contains
+`avcodec`, `avformat`, `avutil`, `swresample`, and `swscale`. Each
+component has a native Dynamic Library project in its own subdirectory.
+The targets depend on the other components their dylib needs and share the
+provisioning target in `ffmpeg-sdk.xcodeproj`. Add a dependency on the
+component project where the ca2 library directly links it.
+
+From the workspace root with Xcode and CMake installed:
+
+```sh
+../operating_system/tool/bin/application_build_helper --build port/multimedia/ffmpeg \
+  arm64 Release --operating-system=macos \
+  "--store-root=$PWD/../operating_system/external_build/.store"
+```
+
+Use `arm64-x86_64` to stage a universal SDK. The helper installs headers
+and dylibs under the sibling `operating_system/<configuration>` directory.

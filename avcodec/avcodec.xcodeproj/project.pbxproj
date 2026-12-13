@@ -1,0 +1,173 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		2C0B62D3D13A32BDD1D1E6FF = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = ../../../base/xcode/ExternalLibrary.xcconfig;
+			sourceTree = "<group>";
+		};
+		6D8C0D7FBC990B3C527D3928 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.sh;
+			path = ../../../base/xcode/provision-dylib.sh;
+			sourceTree = "<group>";
+		};
+		097620E7A3DCF3C090BB7895 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			baseConfigurationReference = 2C0B62D3D13A32BDD1D1E6FF;
+			buildSettings = {
+				PORT_PACKAGE = port/multimedia/ffmpeg;
+				PORT_WORKSPACE = "$(SRCROOT)/../../../..";
+			};
+		};
+		60BF2999C513DD68F41F4CA1 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			baseConfigurationReference = 2C0B62D3D13A32BDD1D1E6FF;
+			buildSettings = {
+				PORT_PACKAGE = port/multimedia/ffmpeg;
+				PORT_WORKSPACE = "$(SRCROOT)/../../../..";
+			};
+		};
+		09D432408EFF73C12BEB2E50 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				097620E7A3DCF3C090BB7895,
+				60BF2999C513DD68F41F4CA1,
+			);
+			defaultConfigurationName = Release;
+		};
+		9E97CF8E8D3180AC53D16061 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		407C52FC90587EFCDC48C45B = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		F1CE0DAFA3218750669F18CD = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E97CF8E8D3180AC53D16061,
+				407C52FC90587EFCDC48C45B,
+			);
+			defaultConfigurationName = Release;
+		};
+		7A17D2A304748E229611069F = {
+			isa = PBXGroup;
+			children = (
+				2C0B62D3D13A32BDD1D1E6FF,
+				6D8C0D7FBC990B3C527D3928,
+				BB0C455FBF6106FBF7957652,
+				307F043883DFB54D3D789A30,
+			);
+			sourceTree = "<group>";
+		};
+		8932284039B248787C2C73B4 = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/../../../base/xcode/provision-dylib.sh",
+			);
+			name = "Stage dynamic library";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\" copy\n";
+		};
+		958351D898660BA256B7E726 = {
+			isa = PBXFileReference;
+			explicitFileType = compiled.mach-o.dylib;
+			includeInIndex = 0;
+			path = libavcodec.dylib;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BB0C455FBF6106FBF7957652 = {
+			isa = PBXGroup;
+			name = Products;
+			children = (
+				958351D898660BA256B7E726,
+			);
+			sourceTree = "<group>";
+		};
+		DB24BD9D8E6A40A381A70841 = {
+			isa = PBXNativeTarget;
+			name = avcodec;
+			productName = avcodec;
+			buildConfigurationList = 09D432408EFF73C12BEB2E50;
+			buildPhases = (
+				8932284039B248787C2C73B4,
+			);
+			dependencies = (
+				16AB53E433059F798FA59676,
+			);
+			productType = com.apple.product-type.library.dynamic;
+			productReference = 958351D898660BA256B7E726;
+			buildRules = ();
+		};
+		307F043883DFB54D3D789A30 = {
+			isa = PBXFileReference;
+			name = swresample.xcodeproj;
+			path = ../swresample/swresample.xcodeproj;
+			sourceTree = SOURCE_ROOT;
+			lastKnownFileType = wrapper.pb-project;
+		};
+		07632979EB17457E36CCF008 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 307F043883DFB54D3D789A30;
+			proxyType = 1;
+			remoteGlobalIDString = 0B3B4F8D8DAE05A655979045;
+			remoteInfo = swresample;
+		};
+		16AB53E433059F798FA59676 = {
+			isa = PBXTargetDependency;
+			name = swresample;
+			targetProxy = 07632979EB17457E36CCF008;
+		};
+		98A271971F2350F29D103E0B = {
+			isa = PBXGroup;
+			name = Products;
+			children = ();
+			sourceTree = "<group>";
+		};
+		C7D1393310E2C8D199C12A0B = {
+			isa = PBXProject;
+			targets = (
+				DB24BD9D8E6A40A381A70841,
+			);
+			buildConfigurationList = F1CE0DAFA3218750669F18CD;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			mainGroup = 7A17D2A304748E229611069F;
+			knownRegions = (
+				en,
+				Base,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			projectReferences = (
+				{
+					ProductGroup = 98A271971F2350F29D103E0B;
+					ProjectRef = 307F043883DFB54D3D789A30;
+				},
+			);
+			productRefGroup = BB0C455FBF6106FBF7957652;
+		};
+	};
+	rootObject = C7D1393310E2C8D199C12A0B;
+}

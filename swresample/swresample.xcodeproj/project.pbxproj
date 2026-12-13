@@ -1,0 +1,173 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		5C369F8FD8967AE9F2B2E678 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = ../../../base/xcode/ExternalLibrary.xcconfig;
+			sourceTree = "<group>";
+		};
+		A730498DD2885A759F2FEE43 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.sh;
+			path = ../../../base/xcode/provision-dylib.sh;
+			sourceTree = "<group>";
+		};
+		58BAD8BC9D4DD7A3B66BCC86 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			baseConfigurationReference = 5C369F8FD8967AE9F2B2E678;
+			buildSettings = {
+				PORT_PACKAGE = port/multimedia/ffmpeg;
+				PORT_WORKSPACE = "$(SRCROOT)/../../../..";
+			};
+		};
+		7309F351AA8AFAF761744B07 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			baseConfigurationReference = 5C369F8FD8967AE9F2B2E678;
+			buildSettings = {
+				PORT_PACKAGE = port/multimedia/ffmpeg;
+				PORT_WORKSPACE = "$(SRCROOT)/../../../..";
+			};
+		};
+		86C3CEBC9875E37332F1F6D8 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58BAD8BC9D4DD7A3B66BCC86,
+				7309F351AA8AFAF761744B07,
+			);
+			defaultConfigurationName = Release;
+		};
+		E9925997C09BDDD26AF0453D = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		BCB999B780077190803FC7C2 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		7CEA7C7DD5FD5067F6ACC913 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9925997C09BDDD26AF0453D,
+				BCB999B780077190803FC7C2,
+			);
+			defaultConfigurationName = Release;
+		};
+		042AE741CD2A1265636E2F21 = {
+			isa = PBXGroup;
+			children = (
+				5C369F8FD8967AE9F2B2E678,
+				A730498DD2885A759F2FEE43,
+				15ECB0E781C5C2DCBA535B69,
+				414666DD664A72DB19D9D5DE,
+			);
+			sourceTree = "<group>";
+		};
+		C50C20ACAA9252219971A1CB = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/../../../base/xcode/provision-dylib.sh",
+			);
+			name = "Stage dynamic library";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\" copy\n";
+		};
+		796FCDAA49C79628D211802E = {
+			isa = PBXFileReference;
+			explicitFileType = compiled.mach-o.dylib;
+			includeInIndex = 0;
+			path = libswresample.dylib;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		15ECB0E781C5C2DCBA535B69 = {
+			isa = PBXGroup;
+			name = Products;
+			children = (
+				796FCDAA49C79628D211802E,
+			);
+			sourceTree = "<group>";
+		};
+		0B3B4F8D8DAE05A655979045 = {
+			isa = PBXNativeTarget;
+			name = swresample;
+			productName = swresample;
+			buildConfigurationList = 86C3CEBC9875E37332F1F6D8;
+			buildPhases = (
+				C50C20ACAA9252219971A1CB,
+			);
+			dependencies = (
+				7C24B960D9E74034338BA4EE,
+			);
+			productType = com.apple.product-type.library.dynamic;
+			productReference = 796FCDAA49C79628D211802E;
+			buildRules = ();
+		};
+		414666DD664A72DB19D9D5DE = {
+			isa = PBXFileReference;
+			name = avutil.xcodeproj;
+			path = ../avutil/avutil.xcodeproj;
+			sourceTree = SOURCE_ROOT;
+			lastKnownFileType = wrapper.pb-project;
+		};
+		385B4A41B5FE3FECA0BA8132 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 414666DD664A72DB19D9D5DE;
+			proxyType = 1;
+			remoteGlobalIDString = 38DEC0BBBC3E1E240A56A9E0;
+			remoteInfo = avutil;
+		};
+		7C24B960D9E74034338BA4EE = {
+			isa = PBXTargetDependency;
+			name = avutil;
+			targetProxy = 385B4A41B5FE3FECA0BA8132;
+		};
+		C3304E16FB705C13845254FC = {
+			isa = PBXGroup;
+			name = Products;
+			children = ();
+			sourceTree = "<group>";
+		};
+		5AD04AC3AC64367E1B8B4352 = {
+			isa = PBXProject;
+			targets = (
+				0B3B4F8D8DAE05A655979045,
+			);
+			buildConfigurationList = 7CEA7C7DD5FD5067F6ACC913;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			mainGroup = 042AE741CD2A1265636E2F21;
+			knownRegions = (
+				en,
+				Base,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			projectReferences = (
+				{
+					ProductGroup = C3304E16FB705C13845254FC;
+					ProjectRef = 414666DD664A72DB19D9D5DE;
+				},
+			);
+			productRefGroup = 15ECB0E781C5C2DCBA535B69;
+		};
+	};
+	rootObject = 5AD04AC3AC64367E1B8B4352;
+}
