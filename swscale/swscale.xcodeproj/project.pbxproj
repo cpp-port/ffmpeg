@@ -76,11 +76,11 @@
 		};
 		02DC91F03720441F7459B084 = {
 			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = ();
 			inputPaths = (
 				"$(SRCROOT)/../../../base/xcode/provision-dylib.sh",
+				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/$(EXECUTABLE_PATH)",
 			);
 			name = "Stage dynamic library";
 			outputPaths = (
