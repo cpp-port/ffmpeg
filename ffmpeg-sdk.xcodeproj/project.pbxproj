@@ -81,11 +81,11 @@
 			name = "Provision SDK";
 			outputPaths = (
 				"$(DERIVED_FILE_DIR)/provision_sdk.stamp",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libavcodec.dylib",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libavformat.dylib",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libavutil.dylib",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libswresample.dylib",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libswscale.dylib",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/library/libavcodec.dylib",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/library/libavformat.dylib",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/library/libavutil.dylib",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/library/libswresample.dylib",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/library/libswscale.dylib",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;
